@@ -1,8 +1,18 @@
 import StudentCard from "@/components/StudentCard";
 import { ScrollView, View } from "react-native";
+import StudentInfo from "../../components/StudentInfo";
 
 export default function HomeScreen() {
   const data = [
+      {
+    id: "0",
+    name: "Amina",
+    role: "React Native Developer",
+    desc: "Learning React Native 🚀",
+    img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=400&h=400&fit=crop",
+    button: "Follow",
+    btnStep: 0,
+  },
     {
       id: "1",
       name: "Liam",
@@ -21,12 +31,11 @@ export default function HomeScreen() {
       button: "Connect",
       btnStep: 3,
     },
-  
     {
       id: "3",
       name: "Emma",
       role: "Product Designer",
-      desc: "Protecting Designing products people love ❤️",
+      desc: "Designing products people love ❤️",
       img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=400&h=400&fit=crop",
       button: "Connect",
       btnStep: 4,
@@ -35,7 +44,7 @@ export default function HomeScreen() {
       id: "4",
       name: "Sophia",
       role: "UI/UX Designer",
-      desc: "Protecting Crafting user-friendly interfaces 🎨",
+      desc: "Crafting user-friendly interfaces 🎨",
       img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=400&h=400&fit=crop",
       button: "Follow",
       btnStep: 1,
@@ -44,14 +53,21 @@ export default function HomeScreen() {
 
   return (
     <ScrollView style={{ flex: 1, backgroundColor: "#36363629" }}>
+      
+      {/* StudentInfo component for homework */}
+      <View style={{ padding: 15 }}>
+        <StudentInfo name="Amina" age={20} />
+      </View>
+
+      {/* Existing cards */}
       <View
         style={{
-          height:1000,
+          height: 1000,
           flexDirection: "row",
           flexWrap: "wrap",
           justifyContent: "space-between",
           marginTop: 15,
-          marginBottom:15,
+          marginBottom: 15,
           padding: 15,
           gap: 12,
         }}
@@ -62,6 +78,7 @@ export default function HomeScreen() {
           </View>
         ))}
       </View>
+
     </ScrollView>
   );
 }
